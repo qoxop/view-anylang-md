@@ -1,0 +1,114 @@
+{
+  "name": "view-anylang-md",
+  "displayName": "View Anylang Markdown",
+  "description": "Preview Markdown documents translated to your target language using a configurable LLM API.",
+  "version": "0.0.1",
+  "publisher": "local-dev",
+  "private": true,
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:viewAnylangMd.openTranslatedPreview",
+    "onCommand:viewAnylangMd.setApiKey",
+    "onCommand:viewAnylangMd.clearApiKey"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "viewAnylangMd.openTranslatedPreview",
+        "title": "Open Translated Markdown Preview",
+        "category": "View Anylang MD",
+        "icon": "$(globe)"
+      },
+      {
+        "command": "viewAnylangMd.setApiKey",
+        "title": "Set LLM API Key",
+        "category": "View Anylang MD"
+      },
+      {
+        "command": "viewAnylangMd.clearApiKey",
+        "title": "Clear LLM API Key",
+        "category": "View Anylang MD"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "viewAnylangMd.openTranslatedPreview",
+          "when": "resourceLangId == markdown",
+          "group": "navigation@8"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "viewAnylangMd.openTranslatedPreview",
+          "when": "resourceLangId == markdown"
+        },
+        {
+          "command": "viewAnylangMd.setApiKey"
+        },
+        {
+          "command": "viewAnylangMd.clearApiKey"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "View Anylang MD",
+      "properties": {
+        "viewAnylangMd.baseUrl": {
+          "type": "string",
+          "default": "https://api.openai.com/v1",
+          "markdownDescription": "Base URL for a chat-completions-compatible LLM API. Do not include `/chat/completions`."
+        },
+        "viewAnylangMd.model": {
+          "type": "string",
+          "default": "gpt-4o-mini",
+          "description": "Model name sent to the chat-completions-compatible API."
+        },
+        "viewAnylangMd.targetLanguage": {
+          "type": "string",
+          "default": "中文",
+          "description": "Language to translate Markdown documents into."
+        },
+        "viewAnylangMd.sourceLanguage": {
+          "type": "string",
+          "default": "auto",
+          "description": "Source language hint, or `auto` to let the model infer it."
+        },
+        "viewAnylangMd.requestTimeoutMs": {
+          "type": "number",
+          "default": 60000,
+          "minimum": 1000,
+          "description": "Request timeout per translated chunk in milliseconds."
+        },
+        "viewAnylangMd.maxChunkChars": {
+          "type": "number",
+          "default": 6000,
+          "minimum": 1000,
+          "description": "Maximum characters per translation chunk."
+        },
+        "viewAnylangMd.maxDocumentChars": {
+          "type": "number",
+          "default": 100000,
+          "minimum": 1000,
+          "description": "Maximum Markdown document size to send for translation. Over-limit documents are not sent automatically."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "test": "npm run compile && node --test out/test/*.test.js"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.21",
+    "@types/vscode": "^1.90.0",
+    "typescript": "^5.8.3"
+  }
+}
